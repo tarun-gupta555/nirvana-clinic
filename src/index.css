@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ivory text-espresso font-body antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/50;
+  }
+
+  .glass-dark {
+    @apply bg-espresso/70 backdrop-blur-xl border border-white/10;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full bg-espresso text-ivory font-body font-semibold px-7 py-3.5 transition-all duration-300 shadow-soft hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full border-2 border-espresso/80 text-espresso font-body font-semibold px-7 py-3.5 transition-all duration-300 hover:bg-espresso hover:text-ivory hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-clay to-gold text-ivory font-body font-semibold px-7 py-3.5 transition-all duration-300 shadow-soft hover:shadow-glow hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .section-eyebrow {
+    @apply inline-block text-xs tracking-[0.25em] uppercase font-semibold text-clay-dark mb-3;
+  }
+
+  .card-surface {
+    @apply bg-white rounded-3xl shadow-soft border border-espresso/5;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-espresso/15 bg-white/70 px-5 py-3.5 text-espresso placeholder:text-espresso/40 focus:outline-none focus:ring-2 focus:ring-clay/60 focus:border-clay transition-all;
+  }
+}
